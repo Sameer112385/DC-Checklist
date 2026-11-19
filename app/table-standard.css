@@ -1,0 +1,42 @@
+/* Shared table standard: keep table and header in the same scroll coordinate system. */
+:root{--table-head:var(--table-header);--table-head-text:var(--table-header-text);--table-line:var(--border);--table-surface:var(--card);--table-text:var(--card-foreground);--table-hover:var(--accent);--table-fault:#fff4ef;--table-sticky-offset:0px}
+:root[data-theme="dark"]{--table-fault:#412d2c}
+:where(.tablewrap,.popup-table-scroll,[data-slot="table-container"]){max-height:72dvh;overflow:auto;overscroll-behavior:auto;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:#94a9b8 var(--table-head);isolation:isolate}
+body table{border-collapse:separate;border-spacing:0;width:100%;text-align:left;background:var(--table-surface);color:var(--table-text);font-size:13px;line-height:1.45}
+body table>thead{position:sticky;top:var(--table-sticky-offset);z-index:3;background:var(--table-head);color:var(--table-head-text)}
+body table>thead>tr>th{font-size:13px;font-weight:600;line-height:1.45;padding:11px 12px;text-align:inherit;vertical-align:middle;background:var(--table-head);color:var(--table-head-text);border-bottom:1px solid var(--table-line);box-shadow:0 1px 0 var(--table-line)}
+body table>tbody>tr>td{font-size:13px;line-height:1.45;padding:12px;text-align:inherit;vertical-align:top;border-bottom:1px solid var(--table-line)}
+body :is(.tablewrap,.popup-table-scroll,[data-slot="table-container"])>table>thead{top:0}
+/* Pin the whole header group, including multi-line headings, rather than each cell independently. */
+body :is(.tablewrap,.popup-table-scroll,[data-slot="table-container"])>table>thead>tr>th{position:static;font-size:13px;background:var(--table-head);color:var(--table-head-text)}
+body table>tbody>tr:hover{background:var(--table-hover);color:var(--table-text)}
+body table>tbody>tr.fault-row{background:var(--table-fault)}
+body table small{color:var(--table-text);opacity:.85}
+:where(.tablewrap,.popup-table-scroll,[data-slot="table-container"]):focus-visible{outline:2px solid #147d72;outline-offset:3px}
+.issue-popup .popup-table-scroll{max-height:55dvh}
+.issue-popup .popup-table-scroll .popup-table-scroll{max-height:40dvh}
+/* Retain compact card presentations where mobile tables already expose field labels. */
+@media(max-width:760px){body table>tbody>tr>td{padding:10px 12px}.issue-list-table table>tbody>tr>td,.issue-summary-table table>tbody>tr>td{padding:0}.issue-popup table>tbody>tr>td{padding:12px}}
+@media print{body :is(.tablewrap,.popup-table-scroll,[data-slot="table-container"]){max-height:none!important;overflow:visible!important}body table>thead{position:static;display:table-header-group}body table>thead>tr>th{position:static!important;box-shadow:none}}
+
+@media(max-width:750px){:root{--table-sticky-offset:60px}}
+
+/* Match application buttons; no independent system-theme detection. */
+body table td>button:not(.primary):not(.issue-link){min-height:32px;padding:7px 10px;border-color:var(--table-line);background:var(--table-surface);color:var(--table-text)}
+body table td>button+button{margin-inline-start:8px}
+body table td>button.issue-link{background:transparent;border:0;color:#126e67;padding:4px 0}
+body table td>button:focus-visible{outline:2px solid #147d72;outline-offset:2px}
+body table td>button:hover{background:var(--table-hover)}
+
+
+
+/* Approved sample: borderless slate header, white rows and subtle body grid. */
+body table{border:1px solid var(--table-line);border-radius:8px}
+body table>thead>tr>th{border:0;box-shadow:none}
+body table>thead>tr:first-child>th:first-child{border-top-left-radius:7px}
+body table>thead>tr:first-child>th:last-child{border-top-right-radius:7px}
+body table>tbody>tr>td{border-inline-end:1px solid var(--table-line)}
+body table>tbody>tr>td:last-child{border-inline-end:0}
+body table>tbody>tr:last-child>td{border-bottom:0}
+body table td>button{max-width:100%;white-space:normal;text-align:center}
+@media(max-width:760px){.issue-list-table table,.issue-summary-table table{border:0;border-radius:0;background:transparent}.issue-list-table table>tbody>tr>td,.issue-summary-table table>tbody>tr>td{border:0}.tablewrap:not(.supervisor-table):not(.admin-table):not(.issue-list-table):not(.issue-summary-table) td[data-label]{border-inline-end:0}body table td>button:not(.issue-link){min-height:40px}body table td>button+button{margin-inline-start:6px;margin-block-start:4px}}

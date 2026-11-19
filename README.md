@@ -96,3 +96,20 @@ Clicking a dashboard issue now opens a modal table over the dashboard, without c
 
 ### Issue resolution PDFs
 After Verify and close, the issue popup prepares a customer-facing resolution PDF. Open Issues, select Closed or All, click the issue name or number, then Download resolution PDF. Reports use saved issue/repair/verification history, company branding, AST timestamps and available original/after-repair photos. Missing photos are identified and can be retried. Historical closures without verification records are labelled accordingly. Reports are generated on demand in the signed-in browser; they are not emailed to customers or stored as a separate server file. PDF generation errors do not undo issue closure.
+
+## Checklist submission and fault validation (18 November 2026)
+Apply supabase/checklist-validation-upgrade.sql after the existing issue workflow and shift-timing upgrades on a separate database. It is already applied to the connected project. Existing inspection payloads and events are not rewritten.
+
+Each checklist template/area identifier identifies its checklist type and location. One normal checklist is accepted per template, shift and shift start date across all users. The database serializes submissions; a stable request UUID replays network retries. Duplicate warnings open the original checklist. Genuine re-inspections need a 5–2000 character reason and retain their original submission link. Configured overnight shifts use their start date until their end time the next day; this replaces the older calendar-date rule above.
+
+Every Faulty answer needs fresh remarks before final submission; drafts may remain blank while other items are completed. Prior remarks remain reference history, not prefilled answers. App issue references remain automatically numbered. The separate customer/work-order Ticket Number is optional for initial/repeated reports and progress updates, but required for Complete repair and Verify and close. Progress updates need remarks and a selected shift. Reopen retains the same fault record. Original repair photos and Supervisor/Admin verification requirements remain.
+
+Checks: node tests/inspection-validation.cjs. tests/inspection-validation.sql is a rollback-only database regression script using temporary transactional fixtures; it does not send notifications.
+Apply supabase/checklist-amendment-duplicate-guard.sql after the submission validation upgrade on a separate database. Already applied to the connected project. It prevents date/shift corrections from creating duplicate normal submissions and keeps linked re-inspections attached to their original shift date.
+
+## Checklist high temperature issues
+Apply supabase/high-temperature-issues.sql after the checklist validation and inspection amendments upgrades. On submission, a cooling temperature above 26°C through 27°C records a Warning, and above 27°C records a Critical issue. A later Critical reading escalates the same open issue. Normal readings are logged while it remains open. Manual faults and high temperature issues have independent issue numbers and share the existing repair and verification workflow.
+
+## Dashboard cooling alerts
+The Cooling alerts panel below the KPI cards separates active temperature and humidity notifications from returned-to-normal history. Temperature warnings are above 27 through 30 degrees C; critical above 30. Humidity normal is 40–60% RH, warning 30–below 40 or above 60–70, critical below 30 or above 70. Each metric uses its latest individual saved reading, with the entry time preferred and submission time explicitly labelled as fallback. Missing readings never clear an alert. No issue tickets or external notifications are created.
+History is reconstructed from retained inspection readings, including earlier submissions. Each episode retains its warning/critical observations and recovery reading, inspectors, shifts, timestamps and checklist links. Location filters apply. Dashboard readings refresh every minute and when the browser regains focus; Refresh alerts also reloads manually. Demo records stay separate. Checks: node tests/cooling-alerts.cjs.

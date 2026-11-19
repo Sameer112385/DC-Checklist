@@ -15,7 +15,7 @@ export function createResolutionPdf(ticket:any,events:any[],records:any[],option
  ]);
  const d=report.repair?.details||{};
  table('Repair and corrective action',[
- ['Problem / root cause',text(d.rootCause)],['Repair / replacement',text(d.repair)],['Repair completed by',text(report.repair?.actor_name)],['Repair completed on',resolutionTime(report.repair?.at)],['Contractor details',d.contractor||'Not specified'],['Work order / ticket reference',d.reference||'Not provided'],['Further action required',d.furtherAction||'Not recorded'],...(d.furtherAction==='Yes'?[['Follow-up action',text(d.followUp)],['Responsible person',text(d.responsible)],['Target date',text(d.due)]]:[])
+ ['Problem / root cause',text(d.rootCause)],['Repair / replacement',text(d.repair)],['Repair completed by',text(report.repair?.actor_name)],['Repair completed on',resolutionTime(report.repair?.at)],['Contractor details',d.contractor||'Not specified'],['Work order / ticket reference',d.ticketNumber||d.reference||ticket.ticket_number||'Not provided'],['Further action required',d.furtherAction||'Not recorded'],...(d.furtherAction==='Yes'?[['Follow-up action',text(d.followUp)],['Responsible person',text(d.responsible)],['Target date',text(d.due)]]:[])
  ]);
  table('Verification and closure',[
  ['Verified by',report.closed?.actor_name||'Not recorded'],['Verification date / time',resolutionTime(report.closed?.at)],['Verification comments',report.closed?.details?.verification||'Not recorded'],['Closure statement',report.verified?'The repair was reviewed and the issue was verified and closed. Any outstanding follow-up is listed above.':'This issue was closed under a historical workflow. Verification evidence was not recorded.']
