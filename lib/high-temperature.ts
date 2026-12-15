@@ -15,7 +15,7 @@ export function highTemperatureLevel(value: unknown) {
 }
 
 export function temperatureChecklistStatus(status: string, level?: string | null) {
-  if (status === 'FAULTY' || status === 'Not applicable') return status;
+  if (status === 'FAULTY' || status === 'Not applicable' || status === 'Under Maintenance') return status;
   return level === 'Warning' || level === 'Critical' ? 'High Temperature ' + level : status;
 }
 

@@ -14,7 +14,7 @@ export default function ChecklistStatusSelect({
   const eligible = hasTemperatureAlertField(item);
   const selected = temperatureChecklistStatus(status, eligible ? highTemperatureLevel(temperature) : '');
   const tone = selected === 'FAULTY' || selected === 'High Temperature Critical' ? 'danger'
-    : selected === 'High Temperature Warning' ? 'tag pending'
+    : selected === 'High Temperature Warning' || selected === 'Under Maintenance' ? 'tag pending'
     : selected === 'Normal' ? 'green' : '';
 
   return <select aria-label={item.label + ' status'} className={'status-select ' + tone}
@@ -22,6 +22,7 @@ export default function ChecklistStatusSelect({
     <option value="" disabled={selected.startsWith('High Temperature ')}>Select status</option>
     <option>Normal</option>
     <option value="FAULTY">Faulty</option>
+    <option>Under Maintenance</option>
     <option>Not applicable</option>
     {eligible && <>
       <option disabled>High Temperature Warning</option>
