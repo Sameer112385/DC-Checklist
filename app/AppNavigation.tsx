@@ -1,9 +1,9 @@
 'use client';
 import {useEffect,useLayoutEffect,useRef,useState} from 'react';
-import {Building2,Menu,X,ChevronsLeft,ChevronsRight,LayoutDashboard,ClipboardCheck,TriangleAlert,Thermometer,CheckCircle2} from 'lucide-react';
+import {Building2,Menu,X,ChevronsLeft,ChevronsRight,LayoutDashboard,ClipboardCheck,TriangleAlert,Thermometer,Zap,CheckCircle2} from 'lucide-react';
 import {canOpenTab,type Role} from '../lib/roles';
 import AccountMenu from './AccountMenu';
-const links=[['Dashboard',LayoutDashboard],['Fill checklist',ClipboardCheck],['Open issues',TriangleAlert],['Cooling readings',Thermometer],['Manage checklists',ClipboardCheck],['Completion history',ClipboardCheck],['Supervisor view',Building2],['Inspection history',CheckCircle2],['Admin users',Building2]] as const;
+const links=[['Dashboard',LayoutDashboard],['Fill checklist',ClipboardCheck],['Open issues',TriangleAlert],['Cooling readings',Thermometer],['UPS & power readings',Zap],['Manage checklists',ClipboardCheck],['Completion history',ClipboardCheck],['Supervisor view',Building2],['Inspection history',CheckCircle2],['Admin users',Building2]] as const;
 export default function AppNavigation({company,role,tab,issueCount,onNavigate,onSettings}:{company:{name:string;logo_data?:string|null};role:Role;tab:string;issueCount:number;onNavigate:(tab:string)=>void;onSettings:()=>void}){
  const sidebar=useRef<HTMLElement>(null),[collapsed,setCollapsed]=useState(false);
  useEffect(()=>{try{setCollapsed(localStorage.getItem('dc-sidebar-collapsed')==='true')}catch{}},[]);

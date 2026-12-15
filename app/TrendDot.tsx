@@ -2,6 +2,7 @@
 
 import {useState} from 'react';
 import {createPortal} from 'react-dom';
+import {formatTrendNumber} from '../lib/cooling-trends-data';
 
 export default function TrendDot({cx,cy,stroke,value,item,date,unit,count,onOpen}:{cx:number;cy:number;stroke:string;value:number;item:{id:string;full:string};date:string;unit:string;count:number;onOpen:(id:string,date:string)=>void}){
  const [anchor,setAnchor]=useState<{left:number;top:number}|null>(null);
@@ -16,6 +17,6 @@ export default function TrendDot({cx,cy,stroke,value,item,date,unit,count,onOpen
  <circle cx={cx} cy={cy} r={12} fill="transparent" pointerEvents="all"/>
  <circle cx={cx} cy={cy} r={9} fill="var(--card)" stroke={stroke} strokeWidth={2} opacity={anchor?1:0} pointerEvents="none"/>
  <circle cx={cx} cy={cy} r={anchor?5:3} fill={anchor?stroke:'var(--card)'} stroke={stroke} strokeWidth={2} pointerEvents="none"/>
- {anchor&&createPortal(<div className="point-tooltip" role="tooltip" style={{position:'fixed',left:anchor.left,top:anchor.top,width:280,maxWidth:'calc(100vw - 16px)',zIndex:1000,pointerEvents:'none'}}><b>{item.full}</b><p>{date} · {value.toFixed(1)} {unit}</p><p>Average of {count} readings · Click this dot for details</p></div>,document.body)}
+ {anchor&&createPortal(<div className="point-tooltip" role="tooltip" style={{position:'fixed',left:anchor.left,top:anchor.top,width:280,maxWidth:'calc(100vw - 16px)',zIndex:1000,pointerEvents:'none'}}><b>{item.full}</b><p>{date} · {formatTrendNumber(value,unit)} {unit}</p><p>Average of {count} readings · Click this dot for details</p></div>,document.body)}
  </g>
 }

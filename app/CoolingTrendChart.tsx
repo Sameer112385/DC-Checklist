@@ -2,7 +2,7 @@
 
 import {useId, useMemo, useRef, useState} from 'react';
 import {CartesianGrid, Line, LineChart, ResponsiveContainer, XAxis, YAxis} from 'recharts';
-import {averageTrendValue, dailyObservationBuckets, type TrendObservation} from '../lib/cooling-trends-data';
+import {formatTrendNumber, averageTrendValue, dailyObservationBuckets, type TrendObservation} from '../lib/cooling-trends-data';
 import {chartPng, saveChartPng} from '../lib/chart-image';
 import TrendDot from './TrendDot';
 
@@ -64,7 +64,7 @@ export default function CoolingTrendChart({
 
   return <div className="trend-panel cooling-trend-chart">
     <div className="trend-chart-heading">
-      <h4>{unit === '°C' ? 'Temperature (°C)' : 'Humidity (% RH)'}</h4>
+      <h4>{unit === '°C' ? 'Temperature (°C)' : unit === '% RH' ? 'Humidity (% RH)' : unit === 'kW' ? 'Power (kW)' : 'Energy (' + unit + ')'}</h4>
       <div className="cooling-chart-actions">
         <button type="button" aria-label={'Copy image: ' + title} disabled={!plotted.length || busy} onClick={() => void exportImage(true)}>Copy image</button>
         <button type="button" aria-label={'Download PNG: ' + title} disabled={!plotted.length || busy} onClick={() => void exportImage(false)}>Download PNG</button>
@@ -77,8 +77,8 @@ export default function CoolingTrendChart({
           <LineChart data={points} margin={{top: 12, right: 19, bottom: 8, left: 0}} accessibilityLayer>
             <CartesianGrid className="cooling-trend-gridlines" stroke="var(--border)" strokeDasharray="3 3"/>
             <XAxis dataKey="date" tickFormatter={date => date.slice(5)} interval="preserveStartEnd" minTickGap={22} tick={{fontSize: 11}}/>
-            <YAxis domain={['auto','auto']} tickCount={5} tick={{fontSize: 11}} width={43}
-              tickFormatter={value => (Math.round(value * 100) / 100) + (unit === '°C' ? '°' : '%')}/>
+            <YAxis domain={['auto','auto']} tickCount={5} tick={{fontSize: 11}} width={unit === '°C' || unit === '% RH' ? 43 : 79}
+              tickFormatter={value => unit === '°C' || unit === '% RH' ? (Math.round(value * 100) / 100) + (unit === '°C' ? '°' : '%') : formatTrendNumber(value, unit)}/>
             {plotted.map(item => <Line key={item.id} id={chartId + '-' + item.id} dataKey={item.id} name={item.full}
               stroke={item.color} strokeWidth={2} strokeDasharray={item.dashed ? '5 3' : undefined} type="linear"
               dot={(props: any) => props.value == null ? <g/> : <TrendDot cx={props.cx} cy={props.cy}

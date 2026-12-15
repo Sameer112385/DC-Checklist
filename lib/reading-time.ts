@@ -1,4 +1,4 @@
-export type ReadingMetric='temp'|'humidity';
+export type ReadingMetric='temp'|'humidity'|'power'|'energyKwh'|'energyGwh';
 export const readingTimeNote="Times use Riyadh (AST). New times record value entry; '(submitted)' means the exact reading time was not recorded.";
 const formatter=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Riyadh',dateStyle:'medium',timeStyle:'medium',hourCycle:'h23'});
 export function hasReading(answer:any,metric:ReadingMetric){const value=answer?.[metric];return value!=null&&String(value).trim()!==''&&Number.isFinite(Number(value));}
